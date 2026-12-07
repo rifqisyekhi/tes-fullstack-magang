@@ -71,7 +71,7 @@ Contohnya liat aja `GET` yang ada di file yang sama.
 
 ## 5. JAWABAN.md
 
-Isi pertanyaannya, jawab jujur aja. Pake AI boleh kok, tapi tulis bagian mana yang dibantu AI. Nanti aku bakal minta kamu jelasin kode kamu sendiri, jadi pastiin kamu paham apa yang kamu tulis.
+Isi pertanyaannya, jawab jujur aja pake bahasa kamu sendiri. Pake AI boleh kok, tapi tulis bagian mana yang dibantu AI, dan pastiin kamu paham apa yang kamu tulis.
 
 ## Bonus
 
