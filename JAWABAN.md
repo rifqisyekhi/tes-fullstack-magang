@@ -1,24 +1,13 @@
-# Jawaban Kandidat
+# Jawaban
 
-**Nama:**
-**Waktu mulai – selesai:**
+Nama:
 
-## 1. Bagian yang selesai dan yang belum
+Mulai jam berapa, selesai jam berapa:
 
-<!-- Contoh: Bagian 1–3 selesai, bagian 4 jalan tapi pesan error server belum muncul, bagian 5 belum dikerjakan. -->
+## Apa aja yang udah selesai, apa yang belum?
 
-## 2. Cara kamu mengetes
+## Pake AI gak? Kalau iya, buat bagian mana dan tool-nya apa?
 
-<!-- Selain `npm test`, apa yang kamu coba secara manual? -->
+## Ada asumsi atau keputusan yang kamu ambil sendiri?
 
-## 3. Pemakaian AI
-
-<!-- Tool apa (ChatGPT, Claude, Copilot, dll.)? Untuk bagian mana? Apa yang kamu ubah dari hasil AI? Jika tidak memakai AI, tulis "tidak". -->
-
-## 4. Keputusan yang kamu ambil
-
-<!-- Hal yang tidak dijelaskan di soal dan bagaimana kamu memutuskannya. -->
-
-## 5. Jika ini dipakai sungguhan
-
-<!-- Data tunjangan pegawai itu sensitif. Apa saja yang perlu ditambahkan sebelum fitur ini dipakai di produksi? Sebutkan 3–5 hal. -->
+## Kalau fitur ini mau dipake beneran, menurut kamu apa yang masih kurang?

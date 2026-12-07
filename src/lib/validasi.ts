@@ -1,19 +1,17 @@
 import type { HasilValidasi } from "./types";
 import { tanggalHariIni } from "./format";
 
-// TODO(kandidat): validasi input pengajuan tunjangan.
+// TODO(kandidat): aturannya ada di README bagian 1.
 //
-// Fungsi ini dipakai di DUA tempat: di route API (sisi server) dan di form
-// (sisi klien, sebelum submit). Aturan lengkapnya ada di README.md bagian 1.
+// Fungsi ini dipake di form (sebelum submit) dan di API (sebelum disimpan).
+// `hariIni` formatnya YYYY-MM-DD, dipake buat ngecek tanggal yang lewat dari hari ini.
 //
-// - `input` bisa berisi apa saja (body JSON dari luar), jadi jangan anggap
-//   tipenya sudah benar.
-// - Jika valid: kembalikan { ok: true, data } dengan data yang sudah dirapikan.
-// - Jika tidak valid: kembalikan { ok: false, errors } berisi SEMUA field yang
-//   salah, bukan hanya yang pertama.
-// - `hariIni` (YYYY-MM-DD) dipakai untuk mengecek tanggal di masa depan.
+// Petunjuk:
+//   - JENIS_TUNJANGAN dan NOMINAL_MAKSIMUM ada di "./types"
+//   - tanggal format YYYY-MM-DD bisa dibandingin langsung sebagai string,
+//     misal "2026-12-01" < "2026-12-07" hasilnya true
 export function validasiPengajuan(input: unknown, hariIni: string = tanggalHariIni()): HasilValidasi {
   void input;
   void hariIni;
-  throw new Error("Belum diimplementasikan");
+  throw new Error("Belum dikerjain");
 }

@@ -1,7 +1,11 @@
 "use client";
 
-// TODO(kandidat): form pengajuan tunjangan.
-// Aturan lengkapnya ada di README.md bagian 4.
+// TODO(kandidat): form pengajuan, aturannya ada di README bagian 3.
+//
+// Petunjuk:
+//   - nilai dari <input type="number"> itu string, ubah dulu pake Number()
+//   - kirim data pake fetch("/api/pengajuan", { method: "POST", ... })
+//   - daftar pilihan jenis ada di JENIS_TUNJANGAN dari "@/lib/types"
 
 export function FormPengajuan({ onBerhasil }: { onBerhasil: () => void }) {
   void onBerhasil;

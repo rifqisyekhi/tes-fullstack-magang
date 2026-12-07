@@ -24,11 +24,7 @@ export function tanggalHariIni(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
 }
 
-// TODO(kandidat): samarkan NIP untuk ditampilkan di tabel.
-// Tampilkan 6 digit pertama dan 4 digit terakhir, sisanya diganti "*".
-//   samarkanNip("198501012010011001") -> "198501********1001"
-// Jika panjang NIP 10 karakter atau kurang, kembalikan "*" sepanjang NIP itu.
 export function samarkanNip(nip: string): string {
-  void nip;
-  throw new Error("Belum diimplementasikan");
+  if (nip.length <= 10) return "*".repeat(nip.length);
+  return nip.slice(0, 6) + "*".repeat(nip.length - 10) + nip.slice(-4);
 }
