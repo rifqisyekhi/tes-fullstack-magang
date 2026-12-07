@@ -1,124 +1,125 @@
-# Tes Teknis Fullstack Developer: Pengajuan Tunjangan
+# Tes Teknis Fullstack Developer
 
-Kamu akan menyelesaikan fitur kecil **pengajuan tunjangan pegawai** (uang makan, transport, lembur): validasi data, API, form, dan tabel.
+Halo, ini tes teknis buat posisi Fullstack Developer magang.
 
-- **Waktu: 2 jam** sejak soal diterima.
-- **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vitest.
-- **Tidak perlu database.** Data disimpan di memori (`src/lib/data.ts`) dan kembali ke kondisi awal setiap kali server di-restart.
-- **Tidak harus selesai semua.** Kerjakan **berurutan** dari bagian 1. Bagian yang selesai dan rapi lebih bernilai daripada semua bagian yang setengah jadi.
+Di sini kamu bakal bikin fitur kecil pengajuan tunjangan pegawai (uang makan, transport, lembur). Isinya validasi data, API, form, sama tabel.
 
-## Menjalankan
+Waktunya 2 jam dari soal ini aku kirim. Gak harus selesai semua, kerjain aja urut dari bagian 1. Aku lebih suka yang selesai sedikit tapi rapi daripada semuanya setengah jadi.
 
-Butuh Node.js 20 atau lebih baru.
+Stack-nya Next.js 16, React 19, TypeScript, Tailwind v4, sama Vitest. Gak pake database, datanya cuma disimpan di memori (`src/lib/data.ts`), jadi tiap server di-restart datanya balik ke awal lagi.
+
+## Cara jalanin
+
+Pake Node.js 20 ke atas.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm test           # menjalankan test (awalnya merah semua, itu wajar)
-npm run typecheck  # cek tipe TypeScript
+npm run dev        # buka http://localhost:3000
+npm test           # awalnya merah semua, itu normal
+npm run typecheck
 ```
 
-## Struktur
+## File yang perlu dikerjain
 
-| Berkas | Status |
-|---|---|
-| `src/lib/types.ts` | Lengkap, baca dulu |
-| `src/lib/data.ts` | Lengkap (penyimpanan di memori) |
-| `src/app/page.tsx`, `layout.tsx` | Lengkap |
-| `src/lib/validasi.ts` | **Kerjakan** (bagian 1) |
-| `src/lib/pengajuan.ts` | **Kerjakan** (bagian 2) |
-| `src/lib/format.ts` → `samarkanNip` | **Kerjakan** (bagian 2) |
-| `src/app/api/pengajuan/route.ts` | **Kerjakan** (bagian 3) |
-| `src/components/FormPengajuan.tsx` | **Kerjakan** (bagian 4) |
-| `src/components/TabelPengajuan.tsx` | **Kerjakan** (bagian 5) |
-| `JAWABAN.md` | **Isi** (bagian 6) |
+- `src/lib/validasi.ts` (bagian 1)
+- `src/lib/pengajuan.ts` dan fungsi `samarkanNip` di `src/lib/format.ts` (bagian 2)
+- `src/app/api/pengajuan/route.ts` (bagian 3)
+- `src/components/FormPengajuan.tsx` (bagian 4)
+- `src/components/TabelPengajuan.tsx` (bagian 5)
+- `JAWABAN.md` (bagian 6)
 
-Test untuk bagian 1 dan 2 sudah ada di folder `tests/`. Jangan mengubah test yang sudah ada, tapi kamu boleh menambah test baru.
+File lain udah jadi, gak usah diubah. Baca `src/lib/types.ts` dulu biar tau bentuk datanya.
 
----
+Test buat bagian 1 dan 2 udah aku siapin di folder `tests/`. Tolong jangan diubah ya, tapi kalau mau nambah test sendiri boleh banget.
 
-## 1. Validasi (`src/lib/validasi.ts`)
+## 1. Validasi
 
-`validasiPengajuan(input, hariIni)` dipakai di server **dan** di form. `input` datang dari luar, jadi bisa berisi apa saja.
+Fungsi `validasiPengajuan(input, hariIni)` dipake di dua tempat: di API (server) sama di form (sebelum submit). Inputnya datang dari luar, jadi anggap aja isinya bisa apa aja.
 
-| Field | Aturan |
-|---|---|
-| `nip` | Wajib, string, setelah di-trim **tepat 18 digit angka** |
-| `nama` | Wajib, string, setelah di-trim **3–100 karakter** |
-| `jenis` | Wajib, salah satu dari `makan`, `transport`, `lembur` |
-| `nominal` | Wajib, bertipe **number** (string `"500000"` tidak diterima), **bilangan bulat > 0**, dan tidak melebihi `NOMINAL_MAKSIMUM` sesuai jenisnya |
-| `tanggal` | Wajib, string format `YYYY-MM-DD`, **tanggal yang benar-benar ada** (`2026-02-30` tidak valid), dan **tidak boleh setelah `hariIni`** |
-| `keterangan` | Opsional. Jika ada, harus string, setelah di-trim maksimal **500 karakter**. Jika tidak ada, isi `""` |
+Aturannya:
 
-- Jika `input` bukan objek (misalnya `null`, array, atau string), anggap semua field kosong.
-- Jika tidak valid, kembalikan `{ ok: false, errors }` dengan **semua** field yang salah. Isi pesan error bebas, asal jelas dalam Bahasa Indonesia.
-- Jika valid, kembalikan `{ ok: true, data }`. `data` **hanya** berisi 6 field di atas dalam bentuk yang sudah di-trim. Field lain di input diabaikan.
+- `nip` wajib, string, setelah di-trim harus pas 18 digit angka
+- `nama` wajib, string, setelah di-trim 3 sampai 100 karakter
+- `jenis` wajib, cuma boleh `makan`, `transport`, atau `lembur`
+- `nominal` wajib, harus number (string kayak `"500000"` gak diterima), bilangan bulat di atas 0, dan gak boleh lewat batas `NOMINAL_MAKSIMUM` sesuai jenisnya
+- `tanggal` wajib, format `YYYY-MM-DD`, tanggalnya harus beneran ada (`2026-02-30` itu gak valid), dan gak boleh lewat dari `hariIni`
+- `keterangan` boleh kosong. Kalau diisi harus string, maksimal 500 karakter setelah di-trim. Kalau gak ada, isi `""`
 
-## 2. Pencarian (`src/lib/pengajuan.ts`) dan `samarkanNip` (`src/lib/format.ts`)
+Kalau input-nya bukan object (misal `null`, array, atau string), anggap aja semua field kosong.
 
-`cariPengajuan(semua, filter)`:
+Kalau ada yang salah, balikin `{ ok: false, errors }` yang isinya semua field yang salah, jangan cuma yang pertama. Pesan error-nya bebas, yang penting jelas.
 
-- **`q`**: di-trim. Jika kosong, abaikan. Jika tidak, ambil pengajuan yang `nama` **atau** `nip`-nya mengandung `q`, tanpa membedakan huruf besar dan kecil.
-- **`jenis`**: jika kosong atau `"semua"`, abaikan. Jika tidak, ambil yang jenisnya sama persis.
-- **Urutan**: `tanggal` terbaru dulu. Jika tanggalnya sama, `dibuatPada` terbaru dulu.
-- **`size`**: default 10. Jika bukan bilangan bulat ≥ 1, pakai 10. Maksimal 50 (nilai lebih besar dipotong jadi 50).
-- **`page`**: default 1. Jika bukan bilangan bulat ≥ 1, pakai 1.
-- **`totalPages`**: `Math.ceil(total / size)`, sehingga bernilai 0 jika tidak ada data. Jika `page` melebihi `totalPages`, `data` berisi array kosong.
-- **Jangan mengubah** array `semua` yang diterima.
+Kalau valid, balikin `{ ok: true, data }`. Isi `data` cuma 6 field di atas yang udah di-trim, field lain di input dibuang aja.
 
-`samarkanNip(nip)`: aturannya ada di komentar fungsi tersebut.
+## 2. Pencarian
 
-## 3. API (`src/app/api/pengajuan/route.ts`)
+Fungsi `cariPengajuan(semua, filter)`:
 
-**`GET /api/pengajuan?q=&jenis=&page=&size=`**
-- Respons `200` dengan body `HasilCari`.
+- `q` di-trim dulu. Kalau kosong ya abaikan. Kalau ada, cari yang `nama` atau `nip`-nya mengandung `q`, huruf besar kecil gak ngaruh.
+- `jenis` kalau kosong atau `"semua"` abaikan. Selain itu harus sama persis.
+- Urutannya `tanggal` paling baru di atas. Kalau tanggalnya sama, liat `dibuatPada` yang paling baru.
+- `size` default 10. Kalau bukan bilangan bulat minimal 1, pake 10. Maksimal 50.
+- `page` default 1. Kalau bukan bilangan bulat minimal 1, pake 1.
+- `totalPages` itu `Math.ceil(total / size)`, jadi kalau datanya kosong hasilnya 0. Kalau `page`-nya kelewatan, `data` isinya array kosong.
+- Array `semua` yang masuk jangan sampai berubah.
 
-**`POST /api/pengajuan`**, body JSON:
-- Body bukan JSON yang valid: `400` dengan `{ "error": "..." }`.
-- Data tidak valid: `400` dengan `{ "errors": { ... } }`.
-- Berhasil: `201` dengan `{ "data": Pengajuan }`.
-- Pengajuan baru **selalu** berstatus `"diajukan"`.
+Buat `samarkanNip`, aturannya ada di komentar fungsinya.
 
-## 4. Form (`src/components/FormPengajuan.tsx`)
+## 3. API
 
-- Field: NIP, Nama, Jenis (select), Nominal, Tanggal (input date), Keterangan (textarea). Setiap field punya label.
-- Sebelum dikirim, validasi dengan `validasiPengajuan`. Tampilkan error **di bawah field yang salah** dan jangan kirim request.
-- Selama request berjalan, tombol simpan **nonaktif** dan bertuliskan "Menyimpan...".
-- Jika server membalas `400`, tampilkan error dari server di field yang sesuai.
-- Jika request gagal karena jaringan atau server error, tampilkan pesan umum.
-- Jika berhasil: kosongkan form, tampilkan pesan "Pengajuan tersimpan", lalu panggil `onBerhasil()`.
+`GET /api/pengajuan?q=&jenis=&page=&size=` balikin status 200 dengan isi `HasilCari`.
 
-## 5. Tabel (`src/components/TabelPengajuan.tsx`)
+`POST /api/pengajuan` nerima body JSON:
 
-- Ambil data dari `GET /api/pengajuan` (10 per halaman).
-- Kolom: Tanggal (`formatTanggal`), NIP (`samarkanNip`), Nama, Jenis, Nominal (`formatRupiah`), Status (badge dengan warna berbeda untuk tiap status).
-- Kotak pencarian (nama/NIP) dan filter jenis (Semua/makan/transport/lembur). Jika pencarian atau filter berubah, kembali ke halaman 1.
-- Navigasi halaman: Sebelumnya / Berikutnya, teks "Halaman X dari Y", dan tombol nonaktif di ujung.
-- Tangani tiga keadaan selain data tampil: **memuat**, **error** (dengan tombol "Coba lagi"), dan **kosong** ("Tidak ada pengajuan").
-- Muat ulang data saat prop `versi` berubah, sehingga pengajuan baru langsung muncul tanpa reload halaman.
+- kalau body-nya bukan JSON yang bener, balikin 400 `{ "error": "..." }`
+- kalau datanya gak valid, balikin 400 `{ "errors": { ... } }`
+- kalau berhasil, balikin 201 `{ "data": Pengajuan }`
+- pengajuan baru statusnya selalu `"diajukan"`
 
-## 6. `JAWABAN.md`
+## 4. Form
 
-Isi semua pertanyaan di berkas tersebut dengan jujur. Memakai AI **boleh**, tapi tuliskan bagian mana yang dibantu AI. Kami akan meminta kamu menjelaskan kodemu sendiri.
+- Isinya NIP, Nama, Jenis (select), Nominal, Tanggal (input date), sama Keterangan (textarea). Tiap field kasih label.
+- Sebelum dikirim, cek pake `validasiPengajuan`. Kalau ada yang salah, tampilin error-nya di bawah field-nya dan jangan kirim request.
+- Pas lagi nyimpan, tombolnya dimatiin dan tulisannya jadi "Menyimpan...".
+- Kalau server balikin 400, tampilin error dari server di field yang sesuai.
+- Kalau gagal karena koneksi atau server error, tampilin pesan umum aja.
+- Kalau berhasil, kosongin form, tampilin "Pengajuan tersimpan", terus panggil `onBerhasil()`.
 
-## Bonus (opsional, kerjakan hanya jika bagian 1–6 sudah selesai)
+## 5. Tabel
 
-- Test untuk route API.
-- Debounce pada kotak pencarian (sekitar 300 ms).
-- Mencegah respons lama menimpa respons baru saat filter diganti cepat.
+- Ambil data dari `GET /api/pengajuan`, 10 per halaman.
+- Kolomnya Tanggal (pake `formatTanggal`), NIP (pake `samarkanNip`), Nama, Jenis, Nominal (pake `formatRupiah`), sama Status (badge, warnanya beda tiap status).
+- Ada kotak cari (nama atau NIP) sama filter jenis (Semua, makan, transport, lembur). Kalau cari atau filter-nya diganti, balik ke halaman 1.
+- Ada tombol Sebelumnya dan Berikutnya, terus tulisan "Halaman X dari Y". Tombolnya mati kalau udah di ujung.
+- Selain pas datanya tampil, tangani juga pas lagi memuat, pas error (kasih tombol "Coba lagi"), sama pas kosong ("Tidak ada pengajuan").
+- Kalau prop `versi` berubah, muat ulang datanya, jadi pengajuan baru langsung muncul tanpa reload halaman.
 
----
+## 6. JAWABAN.md
 
-## Yang Dinilai
+Isi semua pertanyaannya, jawab jujur aja. Pake AI boleh kok, tapi tulis bagian mana yang dibantu AI. Nanti aku bakal minta kamu jelasin kode kamu sendiri.
 
-1. **Kebenaran**: `npm test` hijau dan fitur berjalan dari ujung ke ujung.
-2. **Keamanan input**: server tidak percaya begitu saja pada data dari klien.
-3. **Kelengkapan UI**: keadaan memuat, error, dan kosong ditangani, bukan hanya jalur sukses.
-4. **Kerapian kode**: mudah dibaca, tidak berlebihan, dan `npm run typecheck` bersih.
-5. **Kejujuran dan pemahaman**: `JAWABAN.md` dan kemampuanmu menjelaskan kode sendiri.
+## Bonus
 
-## Pengumpulan
+Kalau bagian 1 sampai 6 udah beres dan masih ada waktu:
 
-- Kerjakan di **repo GitHub private** milikmu, lalu undang akun GitHub pewawancara. Atau kirim file **zip** (tanpa `node_modules` dan `.next`).
-- **Jangan** mengunggah soal maupun jawaban ke repo publik.
-- Commit secara bertahap. Riwayat commit ikut dilihat.
+- bikin test buat route API
+- kasih debounce di kotak cari (sekitar 300 ms)
+- jangan sampai respons lama nimpa respons baru kalau filter-nya diganti cepet
+
+## Yang aku nilai
+
+- `npm test` hijau dan fiturnya jalan dari form sampai tabel
+- server gak asal percaya sama data dari client
+- tampilan pas memuat, error, dan kosong ditangani, bukan cuma pas sukses
+- kodenya gampang dibaca dan `npm run typecheck` bersih
+- jawaban di `JAWABAN.md` dan gimana kamu jelasin kode kamu sendiri
+
+## Ngumpulinnya
+
+Kerjain di repo GitHub private punya kamu, terus undang akun GitHub aku. Bisa juga kirim zip (tanpa folder `node_modules` dan `.next`).
+
+Tolong jangan upload soal atau jawabannya ke repo publik ya.
+
+Commit-nya dicicil aja, riwayat commit juga aku liat.
+
+Semangat!
